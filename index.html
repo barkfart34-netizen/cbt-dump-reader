@@ -789,11 +789,25 @@ async function startRefresh(){
   try {
     await api('/api/refresh', {method:'POST'});
     pollRefresh();
-  } catch(e){ toast(e.message, true); resetRefreshBtn(); }
+  } catch(e){
+    $('#refreshState').textContent = 'tidak dimulai';
+    $('#refreshLog').textContent += '\n' + e.message;
+    toast(e.message, true);
+    resetRefreshBtn();
+  }
 }
 async function pollRefresh(){
   clearTimeout(refreshTimer);
-  const st = await api('/api/refresh');
+  let st;
+  try {
+    st = await api('/api/refresh');
+  } catch(e){
+    $('#refreshState').textContent = 'gagal';
+    $('#refreshLog').textContent += '\n' + e.message;
+    resetRefreshBtn();
+    toast(e.message, true);
+    return;
+  }
   $('#refreshLog').textContent = (st.log||[]).join('\n') || '…';
   $('#refreshLog').scrollTop = 1e9;
   if (st.state === 'running'){ refreshTimer = setTimeout(pollRefresh, 1800); return; }

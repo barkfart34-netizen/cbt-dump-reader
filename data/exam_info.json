@@ -16,8 +16,8 @@
    "Bobot_PG": 50,
    "Kelas": "IX",
    "bobot_Soal_Benar_Atau_Salah": 20,
-   "Bobot_PG_Kompleks": 30,
    "Has_Token_Mapel": true,
+   "Bobot_PG_Kompleks": 30,
    "Nama_Mapel": "Matematika (Tryout 2 TKA SMP)",
    "Kode_Mapel": "MAT-TO2",
    "Durasi_Menit": 75

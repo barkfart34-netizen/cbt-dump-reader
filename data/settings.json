@@ -3,13 +3,13 @@
  "Token_Ujian": "TKASMP26",
  "Bobot_PG_Kompleks": 30,
  "Acak_Opsi": true,
- "Nama_Ujian": "10. Tryuot 2 TKA - MKKS SMP Swasta Kab. Mojokerto",
  "Durasi_Menit": 60,
+ "Nama_Ujian": "10. Tryuot 2 TKA - MKKS SMP Swasta Kab. Mojokerto",
  "Bobot_PG": 50,
  "Acak_Soal": true,
  "Kelas": "IX SMP",
- "Maks_Pelanggaran": 6,
  "Status_Ujian": "AKTIF",
+ "Maks_Pelanggaran": 6,
  "bobot_Soal_Benar_Atau_Salah": 20,
  "Tampilkan_Nilai": false
 }

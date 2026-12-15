@@ -10,6 +10,7 @@ const TOOLS = path.join(ROOT, 'tools');
 const PORT = Number(process.env.PORT || 8080);
 const HOST = process.env.HOST || '0.0.0.0';
 const AUTO_REFRESH_MINUTES = Number(process.env.AUTO_REFRESH_MINUTES || 0);
+const COOLDOWN_MS = Number(process.env.REFRESH_COOLDOWN_SECONDS || 15) * 1000;
 
 // ---------------------------------------------------------------- data cache
 let db = null;
@@ -253,8 +254,9 @@ const server = http.createServer(async (req, res) => {
 
     if (p === '/api/refresh' && req.method === 'POST') {
       if (refresh.state === 'running') return json(res, 202, { state: refresh.state, log: refresh.log });
-      if (refresh.finishedAt && Date.now() - Date.parse(refresh.finishedAt) < 120000 && refresh.state === 'done') {
-        return json(res, 429, { error: 'Baru saja ditarik. Tunggu 2 menit sebelum menarik lagi.' });
+      if (refresh.state === 'done' && refresh.finishedAt && Date.now() - Date.parse(refresh.finishedAt) < COOLDOWN_MS) {
+        const wait = Math.ceil((COOLDOWN_MS - (Date.now() - Date.parse(refresh.finishedAt))) / 1000);
+        return json(res, 429, { error: 'Baru saja ditarik. Tunggu ' + wait + ' detik lagi.' });
       }
       doRefresh();
       return json(res, 202, { state: 'running' });
