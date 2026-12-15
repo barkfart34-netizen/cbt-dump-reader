@@ -33,6 +33,30 @@ GitHub Pages: https://barkfart34-netizen.github.io/cbt-dump-reader/
 
 Tombol **Tarik Data Terbaru** hanya aktif di mode server (butuh Node + browser headless).
 
+### Hosting gratis dengan API + refresh
+
+Server butuh proses Node yang hidup. Pilihan gratis yang cocok:
+
+**Render (rekomendasi, `render.yaml` sudah disediakan)**
+1. Buka https://render.com → **New → Web Service** → hubungkan repo `cbt-dump-reader`.
+2. Render membaca `render.yaml`: build `npm install --omit=optional`, start `node server.js`, plan Free.
+3. Deploy. Dapat URL `https://cbt-dump-reader.onrender.com` dengan REST API lengkap dan tombol refresh.
+4. Free instance tidur setelah 15 menit idle (cold start ±50 detik). Jaga tetap bangun dengan
+   uptime monitor gratis (cron-job.org / UptimeRobot) yang memanggil `GET /api/summary` tiap 10 menit.
+5. Refresh menarik ±7 MB lewat HTTP RPC tanpa browser, jadi aman di RAM 512 MB.
+
+**Alternatif**
+- **Koyeb** — free web service, deploy repo yang sama (`node server.js`), tanpa tidur.
+- **Fly.io** — free allowance, butuh `fly launch` + kartu verifikasi.
+- **Cloudflare Worker / Vercel** — bisa membungkus endpoint `GET /api/summary` dan proxy baca
+  `data/*.json`, tetapi refresh harus manual (jalankan `npm run refresh` lalu commit) karena
+  tidak ada proses panjang.
+
+Pipeline refresh sekarang murni Node (tanpa Python, tanpa Chromium):
+`tools/http_rpc.js` memanggil `POST <deployment>/callback` dengan protokol `google.script.run`,
+lalu `tools/export.js` menulis ulang `data/*.json` + CSV. `tools/rpc.js` (browser) tetap ada
+sebagai cadangan: `npm run refresh:browser`.
+
 ## Fitur
 
 - **Ringkasan** — kartu statistik, status peserta, mapel, sekolah teratas.
@@ -68,12 +92,15 @@ memuat `data/full_dump.json`, `data/settings.json`, `data/exam_info.json`,
 server.js              server HTTP + API + static
 index.html             dashboard (vanilla JS, dual mode: API atau data/*.json)
 data/                  hasil dump + export CSV (dipakai mode statis & GitHub Pages)
-tools/extract.py       ambil payload goog.script.init (HTML + fungsi)
-tools/rpc.js           panggil google.script.run lewat iframe sandbox (puppeteer-core)
+render.yaml            blueprint Render free (API + refresh)
+tools/http_rpc.js      RPC lewat HTTP murni (tanpa browser) — dipakai tombol refresh
+tools/export.js        gabung sheet -> full_dump.json + CSV + kunci + rekap
 tools/calls.json       daftar pemanggilan
-tools/export_all.py    gabung sheet -> full_dump.json + CSV
-tools/keys.py          rekonstruksi kunci jawaban
-tools/dedupe.py        jawaban terbaru per siswa/soal + rekap
+tools/rpc.js           fallback: RPC lewat browser headless (puppeteer-core)
+tools/extract.py       ambil payload goog.script.init (HTML + fungsi)
+tools/export_all.py    versi Python (cadangan)
+tools/keys.py          versi Python (cadangan)
+tools/dedupe.py        versi Python (cadangan)
 ```
 
 ## Cara data diambil

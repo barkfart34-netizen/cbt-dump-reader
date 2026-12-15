@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: cbt-dump-reader
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=optional
+    startCommand: node server.js
+    healthCheckPath: /api/summary
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"

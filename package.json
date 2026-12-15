@@ -1,14 +1,16 @@
 {
   "name": "cbt-dump-reader",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": false,
-  "description": "Dashboard pembaca hasil dump CBT TKA/SAS SMP (Google Apps Script) — peserta, jawaban live, kunci jawaban, konfigurasi.",
+  "description": "Dashboard + REST API pembaca dump CBT TKA/SAS SMP (Google Apps Script). Leaked by ThatGuy.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "refresh": "node tools/rpc.js && python tools/export_all.py && python tools/keys.py && python tools/dedupe.py"
+    "refresh": "node tools/http_rpc.js && node tools/export.js",
+    "refresh:browser": "node tools/rpc.js && node tools/export.js",
+    "static": "node -e \"require('http').createServer((q,s)=>{const f=require('path').join(process.cwd(),q.url==='/'?'index.html':q.url.slice(1));require('fs').readFile(f,(e,b)=>{if(e){s.statusCode=404;return s.end('404')}s.end(b)})}).listen(8080,()=>console.log('http://localhost:8080'))\""
   },
-  "dependencies": {
+  "optionalDependencies": {
     "puppeteer-core": "^23.0.0"
   },
   "engines": {

@@ -3,12 +3,12 @@
 IX SMP,Kelas
 60,Durasi_Menit
 TKASMP26,Token_Ujian
-True,Acak_Soal
-True,Acak_Opsi
+true,Acak_Soal
+true,Acak_Opsi
 AKTIF,Status_Ujian
 50,Bobot_PG
 30,Bobot_PG_Kompleks
 20,bobot_Soal_Benar_Atau_Salah
-False,Tampilkan_Nilai
+false,Tampilkan_Nilai
 6,Maks_Pelanggaran
 "IMGUR (https://imgur.com/), GOOGLE_DRIVE, HTTPS",Sumber_Gambar_Diizinkan

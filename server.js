@@ -131,12 +131,10 @@ async function doRefresh() {
   refresh.state = 'running'; refresh.startedAt = new Date().toISOString();
   refresh.finishedAt = null; refresh.error = null; refresh.log = [];
   try {
-    refresh.log.push('Menarik Peserta, Jawaban_Siswa, Pengaturan, settings, exam info...');
-    await run('node', ['rpc.js'], TOOLS);
+    refresh.log.push('Menarik Peserta, Jawaban_Siswa, Pengaturan, settings, exam info (HTTP RPC)...');
+    await run('node', ['http_rpc.js'], TOOLS);
     refresh.log.push('Menyusun ulang export...');
-    await run('python', ['tools/export_all.py'], ROOT);
-    try { await run('python', ['tools/keys.py'], ROOT); } catch (e) { refresh.log.push('keys: ' + e.message.split('\n')[0]); }
-    try { await run('python', ['tools/dedupe.py'], ROOT); } catch (e) { refresh.log.push('dedupe: ' + e.message.split('\n')[0]); }
+    await run('node', ['export.js'], TOOLS);
     loadData();
     refresh.state = 'done'; refresh.finishedAt = new Date().toISOString();
     refresh.log.push('Selesai. Data dimuat ulang.');
@@ -254,6 +252,9 @@ const server = http.createServer(async (req, res) => {
 
     if (p === '/api/refresh' && req.method === 'POST') {
       if (refresh.state === 'running') return json(res, 202, { state: refresh.state, log: refresh.log });
+      if (refresh.finishedAt && Date.now() - Date.parse(refresh.finishedAt) < 120000 && refresh.state === 'done') {
+        return json(res, 429, { error: 'Baru saja ditarik. Tunggu 2 menit sebelum menarik lagi.' });
+      }
       doRefresh();
       return json(res, 202, { state: 'running' });
     }
