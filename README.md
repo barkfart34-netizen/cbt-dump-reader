@@ -27,8 +27,11 @@ npm start
 # http://localhost:8720
 ```
 
-Buka `http://localhost:8720`. Tidak butuh dependency untuk membaca — `puppeteer-core`
-hanya dipakai oleh tombol **Tarik Data Terbaru** (refresh dari sumber live).
+Atau buka langsung `public/index.html` setelah `public/data/` terisi — front-end mendeteksi
+tidak adanya `/api` dan membaca `data/*.json` sendiri (mode statis). Itulah yang dipakai
+GitHub Pages: https://barkfart34-netizen.github.io/cbt-dump-reader/
+
+Tombol **Tarik Data Terbaru** hanya aktif di mode server (butuh Node + browser headless).
 
 ## Fitur
 
@@ -41,7 +44,7 @@ hanya dipakai oleh tombol **Tarik Data Terbaru** (refresh dari sumber live).
 - **Reproduksi** — langkah panen ulang.
 - **Tarik Data Terbaru** — jalankan `tools/rpc.js` (browser headless) + rebuild export.
 
-## API
+## API (mode server)
 
 ```
 GET  /api/summary
@@ -55,12 +58,16 @@ POST /api/refresh          mulai tarikan baru
 GET  /api/refresh          status + log
 ```
 
+Di GitHub Pages tidak ada server: `fetch('/api/...')` gagal dan dashboard otomatis
+memuat `data/full_dump.json`, `data/settings.json`, `data/exam_info.json`,
+`data/kunci_jawaban.json` lalu menjalankan filter/paginasi di browser.
+
 ## Struktur
 
 ```
 server.js              server HTTP + API + static
-public/index.html      dashboard (vanilla JS, tanpa build step)
-data/                  hasil dump + export CSV
+public/index.html      dashboard (vanilla JS, dual mode: API atau data/*.json)
+public/data/           hasil dump + export CSV (dipakai mode statis & GitHub Pages)
 tools/extract.py       ambil payload goog.script.init (HTML + fungsi)
 tools/rpc.js           panggil google.script.run lewat iframe sandbox (puppeteer-core)
 tools/calls.json       daftar pemanggilan

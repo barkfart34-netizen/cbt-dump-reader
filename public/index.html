@@ -387,7 +387,176 @@ const toast = (msg, err) => {
   clearTimeout(t._h);
   t._h = setTimeout(()=>t.className='toast', 3200);
 };
-async function api(url, opts){ const r = await fetch(url, opts); if(!r.ok) throw new Error((await r.json().catch(()=>({}))).error||r.status); return r.json(); }
+
+// ---------------------------------------------------------------- static mode
+// Server mode: REST via /api/*. GitHub Pages / file mode: read data/*.json directly.
+const norm = s => String(s ?? '').trim().replace(/^0+/, '');
+let STATIC = null;
+let SDB = null;
+
+async function loadStaticDB(){
+  const grab = async (p, fallback) => {
+    try { const r = await fetch(p, {cache:'no-store'}); if (!r.ok) return fallback; return await r.json(); }
+    catch { return fallback; }
+  };
+  const full = await grab('data/full_dump.json', {sheets:{}});
+  const settings = await grab('data/settings.json', null);
+  const examInfo = await grab('data/exam_info.json', null);
+  const kunci = await grab('data/kunci_jawaban.json', []);
+  const sheets = full.sheets || {};
+  const peserta = sheets.Peserta || [];
+  const jawaban = sheets.Jawaban_Siswa || [];
+  const pengaturan = sheets.Pengaturan || [];
+
+  const byNisn = new Map();
+  for (const p of peserta) byNisn.set(norm(p.NISN), p);
+
+  const latest = new Map();
+  for (const a of jawaban){
+    const k = norm(a.NISN) + '|' + a.ID_Soal;
+    const cur = latest.get(k);
+    if (!cur || Number(a._rowIndex) > Number(cur._rowIndex)) latest.set(k, a);
+  }
+  const answersByNisn = new Map();
+  for (const a of latest.values()){
+    const n = norm(a.NISN);
+    if (!answersByNisn.has(n)) answersByNisn.set(n, []);
+    answersByNisn.get(n).push(a);
+  }
+  for (const list of answersByNisn.values()) list.sort((x,y)=>String(x.ID_Soal).localeCompare(String(y.ID_Soal)));
+
+  const schools = new Map();
+  for (const p of peserta){
+    const name = p.Nama_Sekolah || '(tanpa sekolah)';
+    const s = schools.get(name) || {Nama_Sekolah:name, NPSN:String(p.NPSN||''), Jumlah:0, Peserta:0};
+    s.Jumlah++;
+    if (String(p.Status_Ujian||'').trim()) s.Peserta++;
+    if (!s.NPSN && p.NPSN) s.NPSN = String(p.NPSN);
+    schools.set(name, s);
+  }
+
+  SDB = {full, settings, examInfo, kunci, peserta, jawaban, pengaturan, byNisn, answersByNisn,
+         schools:[...schools.values()].sort((a,b)=>b.Jumlah-a.Jumlah)};
+}
+
+function staticSummary(){
+  const answered = new Set(SDB.jawaban.map(a=>norm(a.NISN)));
+  const st = {MENGERJAKAN:0, BELUM_MULAI:0, SELESAI:0, '(kosong)':0};
+  for (const p of SDB.peserta){
+    const k = String(p.Status_Ujian||'').trim() || '(kosong)';
+    st[k] = (st[k]||0)+1;
+  }
+  return {
+    loadedAt: new Date().toISOString(),
+    exportedAt: SDB.full.exported_at || null,
+    source: SDB.full.source || '',
+    exam: SDB.settings?.Nama_Ujian || SDB.examInfo?.Nama_Ujian || 'CBT',
+    statusUjian: SDB.settings?.Status_Ujian || '-',
+    token: SDB.settings?.Token_Ujian || '-',
+    peserta: SDB.peserta.length,
+    sekolah: SDB.schools.length,
+    jawaban: SDB.jawaban.length,
+    siswaMenjawab: answered.size,
+    kunciTerisi: SDB.kunci.filter(k=>k.Kunci).length,
+    kunciTotal: SDB.kunci.length,
+    status: st,
+    mapel: (SDB.examInfo?.Mapel_List || []).map(m=>({kode:m.Kode_Mapel, nama:m.Nama_Mapel, soal:m.Jumlah_Soal, durasi:m.Durasi_Menit})),
+    topSchools: SDB.schools.slice(0,10),
+    lastRefresh: 'static'
+  };
+}
+
+function staticApi(pathname, params, opts){
+  const page = Math.max(Number(params.get('page')||1),1);
+  const limit = Math.min(Number(params.get('limit')||25),200);
+  const paginate = list => {
+    const total = list.length, pages = Math.max(Math.ceil(total/limit),1);
+    return {total, page, pages, limit, rows:list.slice((page-1)*limit, page*limit)};
+  };
+
+  if (pathname === '/api/summary') return staticSummary();
+
+  if (pathname === '/api/peserta'){
+    const q = (params.get('q')||'').toLowerCase().trim();
+    const school = params.get('school')||'';
+    const status = params.get('status')||'';
+    let rows = SDB.peserta;
+    if (q) rows = rows.filter(r =>
+      String(r.NISN).toLowerCase().includes(q) ||
+      String(r.Nama_Peserta||'').toLowerCase().includes(q) ||
+      String(r.Nama_Sekolah||'').toLowerCase().includes(q) ||
+      String(r.Kelas||'').toLowerCase().includes(q));
+    if (school) rows = rows.filter(r=>String(r.Nama_Sekolah)===school);
+    if (status === '(kosong)') rows = rows.filter(r=>!String(r.Status_Ujian||'').trim());
+    else if (status) rows = rows.filter(r=>String(r.Status_Ujian||'')===status);
+    return paginate(rows);
+  }
+
+  if (pathname === '/api/sekolah'){
+    const q = (params.get('q')||'').toLowerCase();
+    const rows = SDB.schools.filter(s=>!q || s.Nama_Sekolah.toLowerCase().includes(q));
+    return {total:rows.length, rows};
+  }
+
+  if (pathname === '/api/jawaban'){
+    const q = (params.get('q')||'').toLowerCase().trim();
+    const soal = params.get('soal')||'';
+    const tipe = params.get('tipe')||'';
+    let rows = SDB.jawaban;
+    if (q) rows = rows.filter(r =>
+      String(r.NISN).includes(q) ||
+      String(r.Nama_Peserta||'').toLowerCase().includes(q) ||
+      String(r.Nama_Sekolah||'').toLowerCase().includes(q) ||
+      String(r.ID_Soal||'').toLowerCase().includes(q));
+    if (soal) rows = rows.filter(r=>r.ID_Soal===soal);
+    if (tipe) rows = rows.filter(r=>r.Tipe===tipe);
+    rows = [...rows].sort((a,b)=>(b._rowIndex||0)-(a._rowIndex||0));
+    return paginate(rows);
+  }
+
+  if (pathname.startsWith('/api/siswa/')){
+    const key = norm(decodeURIComponent(pathname.slice('/api/siswa/'.length)));
+    const peserta = SDB.byNisn.get(key) || null;
+    const answers = SDB.answersByNisn.get(key) || [];
+    let skor = 0;
+    for (const a of answers) skor += Number(a.Skor_Otomatis||0);
+    if (!peserta && !answers.length) throw new Error('NISN tidak ditemukan');
+    const base = peserta || (()=>{
+      const a = answers[0];
+      return {NISN:a.NISN, Nama_Peserta:a.Nama_Peserta, Nama_Sekolah:a.Nama_Sekolah,
+        Jenis_Kelamin:a.Jenis_Kelamin, Kelas:a.Kelas, NPSN:a.NPSN,
+        Status_Ujian:'MENGERJAKAN', Mapel_Aktif:a.Kode_Mapel,
+        Jumlah_Pelanggaran:'', Sisa_Detik:'', Waktu_Mulai:'', Waktu_Selesai:''};
+    })();
+    return {peserta:base, answers, answered:answers.length, skor:Math.round(skor*100)/100};
+  }
+
+  if (pathname === '/api/kunci') return {total:SDB.kunci.length, rows:SDB.kunci};
+  if (pathname === '/api/config') return {settings:SDB.settings, examInfo:SDB.examInfo, pengaturan:SDB.pengaturan};
+  if (pathname === '/api/refresh'){
+    if (opts && opts.method === 'POST') throw new Error('Mode statis (GitHub Pages): tarik data lewat server lokal — npm start lalu tombol Tarik Data Terbaru.');
+    return {state:'idle', log:[], error:null};
+  }
+  throw new Error('not found: ' + pathname);
+}
+
+async function api(url, opts){
+  if (STATIC === null){
+    try {
+      const r = await fetch('/api/summary', {cache:'no-store'});
+      const ct = r.headers.get('content-type') || '';
+      STATIC = !(r.ok && ct.includes('json'));
+    } catch { STATIC = true; }
+    if (STATIC) await loadStaticDB();
+  }
+  if (!STATIC){
+    const r = await fetch(url, opts);
+    if (!r.ok) throw new Error((await r.json().catch(()=>({}))).error || r.status);
+    return r.json();
+  }
+  const u = new URL(url, 'http://local');
+  return staticApi(u.pathname, u.searchParams, opts);
+}
 
 // ---------------------------------------------------------------- tabs
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
@@ -695,6 +864,10 @@ async function loadRepro(){ $('#reportText').textContent = REPRO; }
 (async function boot(){
   try {
     await loadSummary();
+    if (STATIC){
+      $('#btnRefresh').style.display = 'none';
+      $('#examLine').textContent += ' · mode statis (GitHub Pages)';
+    }
     const schools = await api('/api/sekolah');
     $('#pSchool').insertAdjacentHTML('beforeend', schools.rows.map(s=>`<option>${esc(s.Nama_Sekolah)}</option>`).join(''));
     await loadPeserta(1);

@@ -1,7 +1,7 @@
 import json, collections, itertools, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "data")
+DATA = os.path.join(ROOT, "public", "data")
 
 dump = json.load(open(os.path.join(DATA, "full_dump.json"), encoding="utf-8"))
 rows = dump.get("sheets", {}).get("Jawaban_Siswa", [])
