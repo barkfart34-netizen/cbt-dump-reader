@@ -2,7 +2,7 @@
  {
   "ID_Soal": "BIN-01",
   "Tipe": "PG",
-  "Rows": 7,
+  "Rows": 14,
   "Kunci": null,
   "Full_Score_Rows": 0,
   "Candidates": {}
@@ -10,7 +10,7 @@
  {
   "ID_Soal": "BIN-02",
   "Tipe": "PG",
-  "Rows": 7,
+  "Rows": 14,
   "Kunci": null,
   "Full_Score_Rows": 0,
   "Candidates": {}
@@ -18,15 +18,25 @@
  {
   "ID_Soal": "BIN-03",
   "Tipe": "PG",
-  "Rows": 7,
+  "Rows": 14,
   "Kunci": null,
   "Full_Score_Rows": 0,
   "Candidates": {}
  },
  {
+  "ID_Soal": "BIN-04",
+  "Tipe": "PG",
+  "Rows": 4,
+  "Kunci": "C",
+  "Full_Score_Rows": 3,
+  "Candidates": {
+   "C": 3
+  }
+ },
+ {
   "ID_Soal": "BIN-05",
   "Tipe": "PG",
-  "Rows": 6,
+  "Rows": 13,
   "Kunci": null,
   "Full_Score_Rows": 0,
   "Candidates": {}
@@ -34,31 +44,41 @@
  {
   "ID_Soal": "BIN-06",
   "Tipe": "PG",
-  "Rows": 6,
+  "Rows": 13,
   "Kunci": "B",
-  "Full_Score_Rows": 6,
+  "Full_Score_Rows": 13,
   "Candidates": {
-   "B": 6
+   "B": 13
   }
  },
  {
   "ID_Soal": "BIN-07",
   "Tipe": "SOAL_BENAR_ATAU_SALAH",
-  "Rows": 3,
-  "Model_Fit_Rows": 3,
+  "Rows": 10,
+  "Model_Fit_Rows": 10,
   "Kunci": "1:BENAR|2:SALAH|3:BENAR"
+ },
+ {
+  "ID_Soal": "BIN-08",
+  "Tipe": "PG_KOMPLEKS",
+  "Rows": 6,
+  "Kunci": "A,C",
+  "Full_Score_Rows": 6,
+  "Candidates": {
+   "A,C": 6
+  }
  },
  {
   "ID_Soal": "BIN-09",
   "Tipe": "SOAL_BENAR_ATAU_SALAH",
-  "Rows": 6,
-  "Model_Fit_Rows": 6,
+  "Rows": 13,
+  "Model_Fit_Rows": 13,
   "Kunci": "1:BENAR|2:SALAH|3:BENAR"
  },
  {
   "ID_Soal": "BIN-10",
   "Tipe": "PG_KOMPLEKS",
-  "Rows": 1,
+  "Rows": 8,
   "Kunci": null,
   "Full_Score_Rows": 0,
   "Candidates": {}
@@ -66,25 +86,35 @@
  {
   "ID_Soal": "BIN-11",
   "Tipe": "PG",
-  "Rows": 6,
+  "Rows": 13,
   "Kunci": null,
   "Full_Score_Rows": 0,
   "Candidates": {}
  },
  {
+  "ID_Soal": "BIN-12",
+  "Tipe": "PG_KOMPLEKS",
+  "Rows": 5,
+  "Kunci": "A,C",
+  "Full_Score_Rows": 5,
+  "Candidates": {
+   "A,C": 5
+  }
+ },
+ {
   "ID_Soal": "BIN-13",
   "Tipe": "PG",
-  "Rows": 2,
+  "Rows": 9,
   "Kunci": "C",
-  "Full_Score_Rows": 2,
+  "Full_Score_Rows": 9,
   "Candidates": {
-   "C": 2
+   "C": 9
   }
  },
  {
   "ID_Soal": "BIN-14",
   "Tipe": "PG",
-  "Rows": 7,
+  "Rows": 14,
   "Kunci": null,
   "Full_Score_Rows": 0,
   "Candidates": {}
@@ -92,22 +122,32 @@
  {
   "ID_Soal": "BIN-15",
   "Tipe": "PG_KOMPLEKS",
-  "Rows": 4,
+  "Rows": 11,
   "Kunci": null,
   "Full_Score_Rows": 0,
   "Candidates": {}
  },
  {
+  "ID_Soal": "BIN-16",
+  "Tipe": "PG",
+  "Rows": 7,
+  "Kunci": "B",
+  "Full_Score_Rows": 7,
+  "Candidates": {
+   "B": 7
+  }
+ },
+ {
   "ID_Soal": "BIN-17",
   "Tipe": "SOAL_BENAR_ATAU_SALAH",
-  "Rows": 5,
-  "Model_Fit_Rows": 5,
+  "Rows": 12,
+  "Model_Fit_Rows": 12,
   "Kunci": "1:SALAH|2:BENAR|3:BENAR"
  },
  {
   "ID_Soal": "BIN-18",
   "Tipe": "PG_KOMPLEKS",
-  "Rows": 3,
+  "Rows": 10,
   "Kunci": null,
   "Full_Score_Rows": 0,
   "Candidates": {}
@@ -115,44 +155,44 @@
  {
   "ID_Soal": "BIN-19",
   "Tipe": "SOAL_BENAR_ATAU_SALAH",
-  "Rows": 8,
-  "Model_Fit_Rows": 8,
+  "Rows": 15,
+  "Model_Fit_Rows": 15,
   "Kunci": "1:SALAH|2:BENAR|3:SALAH"
  },
  {
   "ID_Soal": "BIN-20",
   "Tipe": "PG",
-  "Rows": 7,
+  "Rows": 14,
   "Kunci": "C",
-  "Full_Score_Rows": 7,
+  "Full_Score_Rows": 14,
   "Candidates": {
-   "C": 7
+   "C": 14
   }
  },
  {
   "ID_Soal": "BIN-21",
   "Tipe": "PG",
-  "Rows": 1,
+  "Rows": 8,
   "Kunci": "A",
-  "Full_Score_Rows": 1,
+  "Full_Score_Rows": 8,
   "Candidates": {
-   "A": 1
+   "A": 8
   }
  },
  {
   "ID_Soal": "BIN-22",
   "Tipe": "PG",
-  "Rows": 2,
+  "Rows": 9,
   "Kunci": "C",
-  "Full_Score_Rows": 2,
+  "Full_Score_Rows": 9,
   "Candidates": {
-   "C": 2
+   "C": 9
   }
  },
  {
   "ID_Soal": "BIN-23",
   "Tipe": "PG",
-  "Rows": 6,
+  "Rows": 13,
   "Kunci": null,
   "Full_Score_Rows": 0,
   "Candidates": {}
@@ -160,15 +200,40 @@
  {
   "ID_Soal": "BIN-24",
   "Tipe": "PG_KOMPLEKS",
-  "Rows": 3,
+  "Rows": 10,
   "Kunci": null,
   "Full_Score_Rows": 0,
   "Candidates": {}
  },
  {
+  "ID_Soal": "BIN-25",
+  "Tipe": "SOAL_BENAR_ATAU_SALAH",
+  "Rows": 4,
+  "Model_Fit_Rows": 4,
+  "Kunci": "1:BENAR|2:BENAR|3:SALAH"
+ },
+ {
+  "ID_Soal": "BIN-26",
+  "Tipe": "PG_KOMPLEKS",
+  "Rows": 6,
+  "Kunci": null,
+  "Full_Score_Rows": 0,
+  "Candidates": {}
+ },
+ {
+  "ID_Soal": "BIN-27",
+  "Tipe": "PG",
+  "Rows": 3,
+  "Kunci": "B",
+  "Full_Score_Rows": 3,
+  "Candidates": {
+   "B": 3
+  }
+ },
+ {
   "ID_Soal": "BIN-28",
   "Tipe": "PG_KOMPLEKS",
-  "Rows": 7,
+  "Rows": 14,
   "Kunci": null,
   "Full_Score_Rows": 0,
   "Candidates": {}
@@ -176,24 +241,31 @@
  {
   "ID_Soal": "BIN-29",
   "Tipe": "SOAL_BENAR_ATAU_SALAH",
-  "Rows": 7,
-  "Model_Fit_Rows": 7,
+  "Rows": 14,
+  "Model_Fit_Rows": 14,
+  "Kunci": "1:BENAR|2:SALAH|3:BENAR"
+ },
+ {
+  "ID_Soal": "BIN-30",
+  "Tipe": "SOAL_BENAR_ATAU_SALAH",
+  "Rows": 4,
+  "Model_Fit_Rows": 4,
   "Kunci": "1:BENAR|2:SALAH|3:BENAR"
  },
  {
   "ID_Soal": "MAT-01",
   "Tipe": "PG",
-  "Rows": 878,
+  "Rows": 902,
   "Kunci": "C",
-  "Full_Score_Rows": 352,
+  "Full_Score_Rows": 376,
   "Candidates": {
-   "C": 352
+   "C": 376
   }
  },
  {
   "ID_Soal": "MAT-02",
   "Tipe": "PG_KOMPLEKS",
-  "Rows": 793,
+  "Rows": 817,
   "Kunci": "A,B",
   "Full_Score_Rows": 228,
   "Candidates": {
@@ -203,7 +275,7 @@
  {
   "ID_Soal": "MAT-03",
   "Tipe": "PG",
-  "Rows": 862,
+  "Rows": 886,
   "Kunci": "B",
   "Full_Score_Rows": 280,
   "Candidates": {
@@ -220,17 +292,17 @@
  {
   "ID_Soal": "MAT-05",
   "Tipe": "PG",
-  "Rows": 802,
+  "Rows": 826,
   "Kunci": "A",
-  "Full_Score_Rows": 387,
+  "Full_Score_Rows": 411,
   "Candidates": {
-   "A": 387
+   "A": 411
   }
  },
  {
   "ID_Soal": "MAT-06",
   "Tipe": "PG",
-  "Rows": 896,
+  "Rows": 920,
   "Kunci": "A",
   "Full_Score_Rows": 410,
   "Candidates": {
@@ -257,11 +329,11 @@
  {
   "ID_Soal": "MAT-09",
   "Tipe": "PG_KOMPLEKS",
-  "Rows": 779,
+  "Rows": 803,
   "Kunci": "A,B",
-  "Full_Score_Rows": 240,
+  "Full_Score_Rows": 263,
   "Candidates": {
-   "A,B": 240
+   "A,B": 263
   }
  },
  {
@@ -274,7 +346,7 @@
  {
   "ID_Soal": "MAT-11",
   "Tipe": "PG_KOMPLEKS",
-  "Rows": 854,
+  "Rows": 878,
   "Kunci": "A,B,C",
   "Full_Score_Rows": 175,
   "Candidates": {
@@ -284,7 +356,7 @@
  {
   "ID_Soal": "MAT-12",
   "Tipe": "PG",
-  "Rows": 755,
+  "Rows": 779,
   "Kunci": "B",
   "Full_Score_Rows": 363,
   "Candidates": {
@@ -294,27 +366,27 @@
  {
   "ID_Soal": "MAT-13",
   "Tipe": "PG",
-  "Rows": 762,
+  "Rows": 786,
   "Kunci": "C",
-  "Full_Score_Rows": 461,
+  "Full_Score_Rows": 485,
   "Candidates": {
-   "C": 461
+   "C": 485
   }
  },
  {
   "ID_Soal": "MAT-14",
   "Tipe": "PG",
-  "Rows": 797,
+  "Rows": 809,
   "Kunci": "C",
-  "Full_Score_Rows": 460,
+  "Full_Score_Rows": 472,
   "Candidates": {
-   "C": 460
+   "C": 472
   }
  },
  {
   "ID_Soal": "MAT-15",
   "Tipe": "PG_KOMPLEKS",
-  "Rows": 868,
+  "Rows": 892,
   "Kunci": "A,B,C",
   "Full_Score_Rows": 270,
   "Candidates": {
@@ -324,11 +396,11 @@
  {
   "ID_Soal": "MAT-16",
   "Tipe": "PG",
-  "Rows": 791,
+  "Rows": 815,
   "Kunci": "B",
-  "Full_Score_Rows": 316,
+  "Full_Score_Rows": 340,
   "Candidates": {
-   "B": 316
+   "B": 340
   }
  },
  {
@@ -344,7 +416,7 @@
  {
   "ID_Soal": "MAT-18",
   "Tipe": "PG",
-  "Rows": 788,
+  "Rows": 812,
   "Kunci": "A",
   "Full_Score_Rows": 358,
   "Candidates": {
@@ -361,7 +433,7 @@
  {
   "ID_Soal": "MAT-20",
   "Tipe": "PG_KOMPLEKS",
-  "Rows": 835,
+  "Rows": 859,
   "Kunci": "A,B,D",
   "Full_Score_Rows": 249,
   "Candidates": {
@@ -388,7 +460,7 @@
  {
   "ID_Soal": "MAT-23",
   "Tipe": "PG_KOMPLEKS",
-  "Rows": 853,
+  "Rows": 877,
   "Kunci": "A,B,D",
   "Full_Score_Rows": 179,
   "Candidates": {
@@ -408,7 +480,7 @@
  {
   "ID_Soal": "MAT-25",
   "Tipe": "PG",
-  "Rows": 754,
+  "Rows": 778,
   "Kunci": "B",
   "Full_Score_Rows": 56,
   "Candidates": {
@@ -425,17 +497,17 @@
  {
   "ID_Soal": "MAT-27",
   "Tipe": "PG_KOMPLEKS",
-  "Rows": 805,
+  "Rows": 829,
   "Kunci": "A,C",
-  "Full_Score_Rows": 285,
+  "Full_Score_Rows": 309,
   "Candidates": {
-   "A,C": 285
+   "A,C": 309
   }
  },
  {
   "ID_Soal": "MAT-28",
   "Tipe": "PG",
-  "Rows": 871,
+  "Rows": 895,
   "Kunci": "A",
   "Full_Score_Rows": 589,
   "Candidates": {
@@ -445,11 +517,11 @@
  {
   "ID_Soal": "MAT-29",
   "Tipe": "PG",
-  "Rows": 863,
+  "Rows": 867,
   "Kunci": "A",
-  "Full_Score_Rows": 301,
+  "Full_Score_Rows": 305,
   "Candidates": {
-   "A": 301
+   "A": 305
   }
  },
  {

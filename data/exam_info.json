@@ -5,8 +5,8 @@
    "Bobot_PG": 50,
    "Kelas": "IX",
    "bobot_Soal_Benar_Atau_Salah": 20,
-   "Has_Token_Mapel": true,
    "Bobot_PG_Kompleks": 30,
+   "Has_Token_Mapel": true,
    "Nama_Mapel": "Bahasa Indonesia (Tryout 2 TKA SMP)",
    "Kode_Mapel": "BIN-TO2",
    "Durasi_Menit": 75
