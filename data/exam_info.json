@@ -16,8 +16,8 @@
    "Bobot_PG": 50,
    "Kelas": "IX",
    "bobot_Soal_Benar_Atau_Salah": 20,
-   "Has_Token_Mapel": true,
    "Bobot_PG_Kompleks": 30,
+   "Has_Token_Mapel": true,
    "Nama_Mapel": "Matematika (Tryout 2 TKA SMP)",
    "Kode_Mapel": "MAT-TO2",
    "Durasi_Menit": 75
@@ -29,8 +29,8 @@
   "Google Drive",
   "HTTPS"
  ],
- "Status_Ujian": "AKTIF",
  "Maks_Pelanggaran": 6,
+ "Status_Ujian": "AKTIF",
  "Detik_Tunggu_Submit": 60,
  "Tampilkan_Nilai": true,
  "Kelas_Global": "IX SMP",
