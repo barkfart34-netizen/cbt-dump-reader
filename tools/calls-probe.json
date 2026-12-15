@@ -1,0 +1,8 @@
+[
+  { "label": "probe_submit_missing", "name": "submitExam", "args": [{}] },
+  { "label": "probe_saveProgress_missing", "name": "saveProgress", "args": [{}] },
+  { "label": "probe_upsert_missing", "name": "upsertStudentAnswers", "args": [{}] },
+  { "label": "probe_violation_missing", "name": "recordViolation", "args": [{}] },
+  { "label": "probe_ensureDB", "name": "ensureDatabaseReady" },
+  { "label": "probe_initDB_dry", "name": "initDatabase", "args": [false] }
+]

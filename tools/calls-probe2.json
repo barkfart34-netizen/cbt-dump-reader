@@ -1,0 +1,5 @@
+[
+  { "label": "probe_saveProgress_seed", "name": "saveProgress", "args": [{ "nisn": "91234502", "kodeMapel": "MAT-TO2", "answers": {}, "sisaDetik": 3600 }] },
+  { "label": "probe_nisn_partial", "name": "checkPesertaByNisn", "args": ["0112493"] },
+  { "label": "probe_saveProgress_noauth_other", "name": "saveProgress", "args": [{ "nisn": "91234501", "kodeMapel": "BIN-TO2", "answers": {}, "sisaDetik": 1234 }] }
+]

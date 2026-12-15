@@ -50,9 +50,11 @@ async function call(fn, args = []) {
 
   const first = data[0];
   if (!Array.isArray(first) || first[0] !== 'op.exec') throw new Error('unexpected op: ' + JSON.stringify(data).slice(0, 160));
-  const [status, payload] = first[1];
+  const args = first[1];
+  if (!Array.isArray(args)) return { __raw__: args };
+  const [status, payload] = args;
   if (status !== 0) throw new Error('server error: ' + String(payload).slice(0, 300));
-  return JSON.parse(payload);
+  try { return JSON.parse(payload); } catch { return payload; }
 }
 
 (async () => {

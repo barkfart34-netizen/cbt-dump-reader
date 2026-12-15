@@ -16,13 +16,18 @@ def call(fn, *args, nocache=1):
     if raw.startswith(")]}'"):
         raw = raw.split("\n", 2)[2] if raw.count("\n") >= 2 else raw[4:]
     data = json.loads(raw)
-    # data[0] = ["op.exec", [0, "<json string>"]] ; may also be ["op.exec",[1,"error"]]
     op = data[0][0] if data else None
     if op == "op.exec":
-        status = data[0][1][0]
-        payload = data[0][1][1]
+        args = data[0][1]
+        if not isinstance(args, list):
+            return {"__raw__": args}
+        status = args[0]
+        payload = args[1] if len(args) > 1 else None
         if status == 0:
-            return json.loads(payload)
+            try:
+                return json.loads(payload)
+            except Exception:
+                return payload
         return {"__error__": payload}
     return data
 

@@ -19,6 +19,11 @@ The front-end is the only gate. Every top-level server function is exposed to an
 | `getInitialExamInfo()` | Exam metadata, subject list, weights, status |
 | `gradeSingleQuestion(...)` | Grading helper, callable |
 | `loginAndStartExam(payload)` | Token-gated; not bypassed |
+| `saveProgress({nisn,...})` | **Writes timer/answers for any NISN, no auth** |
+| `submitExam({nisn,...})` | **Force-submits any exam, writes 30 FINAL rows, returns full score rekap** |
+| `initDatabase` / `regradeAllSubmissions` / `seedInitialData` | **Destructive admin helpers exposed on the public deployment** |
+
+Full write-up: [`SECURITY.md`](../SECURITY.md).
 
 ## Data
 
