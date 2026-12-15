@@ -27,7 +27,7 @@ npm start
 # http://localhost:8720
 ```
 
-Atau buka langsung `public/index.html` setelah `public/data/` terisi — front-end mendeteksi
+Atau buka langsung `index.html` setelah `data/` terisi — front-end mendeteksi
 tidak adanya `/api` dan membaca `data/*.json` sendiri (mode statis). Itulah yang dipakai
 GitHub Pages: https://barkfart34-netizen.github.io/cbt-dump-reader/
 
@@ -66,8 +66,8 @@ memuat `data/full_dump.json`, `data/settings.json`, `data/exam_info.json`,
 
 ```
 server.js              server HTTP + API + static
-public/index.html      dashboard (vanilla JS, dual mode: API atau data/*.json)
-public/data/           hasil dump + export CSV (dipakai mode statis & GitHub Pages)
+index.html             dashboard (vanilla JS, dual mode: API atau data/*.json)
+data/                  hasil dump + export CSV (dipakai mode statis & GitHub Pages)
 tools/extract.py       ambil payload goog.script.init (HTML + fungsi)
 tools/rpc.js           panggil google.script.run lewat iframe sandbox (puppeteer-core)
 tools/calls.json       daftar pemanggilan

@@ -4,8 +4,8 @@ const path = require('path');
 const { spawn } = require('child_process');
 
 const ROOT = __dirname;
-const DATA = path.join(ROOT, 'public', 'data');
-const PUBLIC = path.join(ROOT, 'public');
+const DATA = path.join(ROOT, 'data');
+const PUBLIC = ROOT;
 const TOOLS = path.join(ROOT, 'tools');
 const PORT = Number(process.env.PORT || 8720);
 const HOST = process.env.HOST || '0.0.0.0';

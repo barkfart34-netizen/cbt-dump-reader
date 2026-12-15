@@ -3,7 +3,7 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "tools", "out")
-OUT = os.path.join(ROOT, "public", "data")
+OUT = os.path.join(ROOT, "data")
 os.makedirs(OUT, exist_ok=True)
 
 def load(name):
