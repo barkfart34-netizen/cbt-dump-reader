@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CBT Dump — Leaked by ThatGuy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230ea5e9'/%3E%3Ctext x='32' y='41' font-family='Arial' font-size='22' font-weight='bold' fill='white' text-anchor='middle'%3ECBT%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121821; --panel2:#0f141c; --line:#1f2937;
+    --text:#e5edf5; --muted:#8b9bb0; --accent:#38bdf8; --accent2:#22d3ee;
+    --green:#34d399; --amber:#fbbf24; --red:#fb7185; --violet:#a78bfa;
+    --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+    --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#0e2333 0%,var(--bg) 55%);color:var(--text);font:14px/1.5 var(--sans);min-height:100vh}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:#223042;border-radius:8px}
+  ::-webkit-scrollbar-track{background:transparent}
+  a{color:var(--accent)}
+  .wrap{max-width:1280px;margin:0 auto;padding:24px 20px 80px}
+
+  header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(140deg,#0ea5e9,#6366f1);display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;letter-spacing:.5px;box-shadow:0 8px 30px #0ea5e955}
+  .brand h1{margin:0;font-size:20px;letter-spacing:.2px}
+  .brand p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+  .live{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border:1px solid #164e3f;background:#052e25;color:var(--green);border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.4px}
+  .live .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .leak{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid #4c1d2b;background:#2a0d16;color:var(--red);border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;margin-left:6px;box-shadow:0 0 18px #fb718522}
+  .leak::before{content:'☠';font-size:11px;filter:grayscale(1) brightness(1.3)}
+
+  .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#182231;color:var(--text);padding:9px 14px;transition:.15s}
+  button:hover{border-color:#2f4058;background:#1c2839}
+  button.primary{background:linear-gradient(140deg,#0284c7,#4f46e5);border:none;font-weight:700;box-shadow:0 8px 24px #0284c744}
+  button.primary:hover{filter:brightness(1.08)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .ghost{background:transparent}
+
+  nav.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:22px;padding-bottom:0}
+  nav.tabs button{border:none;background:transparent;border-radius:0;padding:10px 14px;color:var(--muted);border-bottom:2px solid transparent;font-weight:600;font-size:13.5px}
+  nav.tabs button:hover{color:var(--text)}
+  nav.tabs button.active{color:var(--accent);border-bottom-color:var(--accent)}
+  nav.tabs .count{font-family:var(--mono);font-size:11px;color:#64748b;margin-left:6px}
+
+  .view{display:none}
+  .view.active{display:block;animation:fade .18s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden}
+  .card .k{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;font-weight:700}
+  .card .v{font-size:28px;font-weight:800;margin-top:6px;font-family:var(--mono);letter-spacing:-.5px}
+  .card .s{color:var(--muted);font-size:12px;margin-top:3px}
+  .card .glow{position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:var(--accent);opacity:.08;filter:blur(12px)}
+
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+  .panel h2{margin:0 0 12px;font-size:15px;letter-spacing:.2px}
+  .panel h2 .sub{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#151d29;font-size:12px;font-weight:600;color:var(--muted)}
+  .chip b{color:var(--text);font-family:var(--mono);margin-left:6px}
+  .chip.green{color:var(--green);border-color:#12463a;background:#052e25}
+  .chip.amber{color:var(--amber);border-color:#4a3a12;background:#2a2208}
+  .chip.blue{color:var(--accent);border-color:#123c52;background:#07222e}
+  .chip.red{color:var(--red);border-color:#4c1d2b;background:#2a0d16}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:900px){.grid2{grid-template-columns:1fr}}
+
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .search{flex:1;min-width:240px;position:relative}
+  .search input{width:100%;padding:10px 14px 10px 36px;border-radius:11px;border:1px solid var(--line);background:#0d131b;color:var(--text);font:inherit;outline:none}
+  .search input:focus{border-color:#0e7490;box-shadow:0 0 0 3px #0e749033}
+  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5}
+  select,.inp{padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:#0d131b;color:var(--text);font:inherit;outline:none;min-width:140px}
+  select:focus{border-color:#0e7490}
+
+  .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:var(--panel2);max-height:64vh}
+  table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+  thead th{position:sticky;top:0;z-index:2;background:#131b26;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px;font-weight:700}
+  tbody td{padding:9px 12px;border-bottom:1px solid #161e2a;vertical-align:top}
+  tbody tr:hover{background:#151d29}
+  tbody tr.click{cursor:pointer}
+  tbody tr:last-child td{border-bottom:none}
+  .mono{font-family:var(--mono);font-size:12.5px}
+  .muted{color:var(--muted)}
+  .num{font-family:var(--mono);text-align:right}
+
+  .badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.3px;border:1px solid transparent}
+  .badge.green{color:var(--green);background:#052e25;border-color:#12463a}
+  .badge.amber{color:var(--amber);background:#2a2208;border-color:#4a3a12}
+  .badge.blue{color:var(--accent);background:#07222e;border-color:#123c52}
+  .badge.red{color:var(--red);background:#2a0d16;border-color:#4c1d2b}
+  .badge.gray{color:#94a3b8;background:#161e2a;border-color:#243044}
+  .badge.violet{color:var(--violet);background:#1b1530;border-color:#332a55}
+
+  .pager{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12.5px}
+  .pager .btns{display:flex;gap:8px}
+  .pager button{padding:7px 12px;font-size:12.5px}
+
+  .schoolbar{height:7px;border-radius:6px;background:#1b2635;overflow:hidden;min-width:90px}
+  .schoolbar i{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,#6366f1);border-radius:6px}
+
+  .modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;background:#020617cc;backdrop-filter:blur(4px);overflow:auto}
+  .modal.open{display:flex}
+  .modal-card{width:min(980px,100%);background:var(--panel);border:1px solid #273449;border-radius:18px;box-shadow:0 30px 80px #000c;overflow:hidden}
+  .modal-head{display:flex;justify-content:space-between;align-items:flex-start;padding:20px 22px;border-bottom:1px solid var(--line);background:#101722}
+  .modal-head h3{margin:0;font-size:18px}
+  .modal-head p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+  .modal-body{padding:20px 22px 26px}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:18px}
+  .kv .cell{background:#0d131b;border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+  .kv .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:700}
+  .kv .v{margin-top:3px;font-size:13.5px;word-break:break-word}
+  .x{border:none;background:#1a2534;width:34px;height:34px;border-radius:10px;font-size:16px;display:grid;place-items:center;padding:0}
+
+  pre.log{background:#0a0f16;border:1px solid var(--line);border-radius:12px;padding:14px;font:12px/1.6 var(--mono);color:#9fb2c7;max-height:260px;overflow:auto;white-space:pre-wrap;margin:10px 0 0}
+  .refresh-panel{display:none;margin-top:12px}
+  .refresh-panel.show{display:block}
+
+  .report{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#a9bcd1;background:#0a0f16;border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto;white-space:pre-wrap;max-height:70vh}
+  .toast{position:fixed;right:20px;bottom:20px;background:#10241c;border:1px solid #1d5c45;color:var(--green);padding:12px 16px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transform:translateY(10px);transition:.25s;z-index:60;pointer-events:none}
+  .toast.show{opacity:1;transform:none}
+  .toast.err{background:#2a0d16;border-color:#4c1d2b;color:var(--red)}
+
+  footer{margin-top:34px;color:#5d6f86;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .src{font-family:var(--mono);font-size:11px;color:#5d6f86;word-break:break-all;max-width:760px}
+  .spin{display:inline-block;width:14px;height:14px;border:2px solid #ffffff44;border-top-color:#fff;border-radius:50%;animation:rot .8s linear infinite;vertical-align:-2px;margin-right:7px}
+  @keyframes rot{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="logo">CBT</div>
+      <div>
+        <h1>CBT Dump <span class="live" id="liveBadge"><span class="dot"></span> LIVE READER</span> <span class="leak">LEAKED BY THATGUY</span></h1>
+        <p id="examLine">Memuat data…</p>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="muted mono" id="loadedAt"></span>
+      <button class="primary" id="btnRefresh">Tarik Data Terbaru</button>
+    </div>
+  </header>
+
+  <div class="panel refresh-panel" id="refreshPanel">
+    <h2>Proses penarikan data <span class="sub" id="refreshState">berjalan…</span></h2>
+    <pre class="log" id="refreshLog"></pre>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button data-view="summary" class="active">Ringkasan</button>
+    <button data-view="peserta">Peserta<span class="count" id="tabPeserta"></span></button>
+    <button data-view="sekolah">Sekolah<span class="count" id="tabSekolah"></span></button>
+    <button data-view="jawaban">Jawaban<span class="count" id="tabJawaban"></span></button>
+    <button data-view="kunci">Kunci Jawaban</button>
+    <button data-view="config">Konfigurasi</button>
+    <button data-view="repro">Reproduksi</button>
+  </nav>
+
+  <!-- RINGKASAN -->
+  <section class="view active" id="view-summary">
+    <div class="cards" id="cards"></div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h2>Status Peserta</h2>
+        <div class="chips" id="statusChips"></div>
+        <h2 style="margin-top:22px">Mata Pelajaran</h2>
+        <div class="chips" id="mapelChips"></div>
+      </div>
+      <div class="panel">
+        <h2>Sekolah Teratas <span class="sub">berdasarkan jumlah peserta</span></h2>
+        <div class="table-wrap" style="max-height:340px">
+          <table>
+            <thead><tr><th>Sekolah</th><th>NPSN</th><th class="num">Peserta</th><th>Proporsi</th></tr></thead>
+            <tbody id="topSchools"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Ringkasan Data Tersimpan</h2>
+      <div class="chips" id="dataChips"></div>
+      <p class="muted" style="margin:14px 0 0;font-size:12.5px" id="metaLine"></p>
+    </div>
+  </section>
+
+  <!-- PESERTA -->
+  <section class="view" id="view-peserta">
+    <div class="toolbar">
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="pQ" placeholder="Cari NISN, nama, sekolah, kelas…" />
+      </div>
+      <select id="pSchool"><option value="">Semua sekolah</option></select>
+      <select id="pStatus">
+        <option value="">Semua status</option>
+        <option>MENGERJAKAN</option>
+        <option>BELUM_MULAI</option>
+        <option>SELESAI</option>
+        <option value="(kosong)">(kosong)</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>NISN</th><th>Nama</th><th>JK</th><th>Kelas</th><th>Sekolah</th><th>Status</th><th class="num">Pelanggaran</th></tr>
+        </thead>
+        <tbody id="pesertaRows"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <span id="pInfo"></span>
+      <div class="btns">
+        <button id="pPrev">‹ Sebelumnya</button>
+        <button id="pNext">Berikutnya ›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKOLAH -->
+  <section class="view" id="view-sekolah">
+    <div class="toolbar">
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="sQ" placeholder="Cari sekolah / NPSN…" />
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sekolah</th><th>NPSN</th><th class="num">Peserta</th><th class="num">Sudah Mulai</th><th>Proporsi</th></tr></thead>
+        <tbody id="sekolahRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- JAWABAN -->
+  <section class="view" id="view-jawaban">
+    <div class="toolbar">
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="jQ" placeholder="Cari NISN, nama, sekolah, soal…" />
+      </div>
+      <select id="jSoal"><option value="">Semua soal</option></select>
+      <select id="jTipe">
+        <option value="">Semua tipe</option>
+        <option>PG</option>
+        <option>PG_KOMPLEKS</option>
+        <option>SOAL_BENAR_ATAU_SALAH</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>NISN</th><th>Nama</th><th>Sekolah</th><th>Soal</th><th>Tipe</th><th>Jawaban</th><th class="num">Skor</th><th>Koreksi</th><th>Waktu</th></tr>
+        </thead>
+        <tbody id="jawabanRows"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <span id="jInfo"></span>
+      <div class="btns">
+        <button id="jPrev">‹ Sebelumnya</button>
+        <button id="jNext">Berikutnya ›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KUNCI -->
+  <section class="view" id="view-kunci">
+    <div class="panel">
+      <h2>Kunci Jawaban Terinferensi <span class="sub" id="kunciSub"></span></h2>
+      <p class="muted" style="margin:-4px 0 14px;font-size:12.5px">
+        Direkonstruksi dari baris yang mendapat skor penuh. PG = jawaban tunggal, PGK = himpunan opsi, B/S = peta pernyataan.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID Soal</th><th>Tipe</th><th>Kunci</th><th class="num">Baris Skor Penuh</th><th>Kandidat</th></tr></thead>
+          <tbody id="kunciRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONFIGURASI -->
+  <section class="view" id="view-config">
+    <div class="cards" id="configCards"></div>
+    <div class="grid2">
+      <div class="panel">
+        <h2>Pengaturan Sheet</h2>
+        <div class="table-wrap" style="max-height:420px">
+          <table>
+            <thead><tr><th>Parameter</th><th>Nilai</th></tr></thead>
+            <tbody id="pengaturanRows"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Info Ujian</h2>
+        <div class="table-wrap" style="max-height:420px">
+          <table>
+            <thead><tr><th>Mapel</th><th>Kode</th><th class="num">Soal</th><th class="num">Durasi</th></tr></thead>
+            <tbody id="mapelRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPRO -->
+  <section class="view" id="view-repro">
+    <div class="panel">
+      <h2>Reproduksi &amp; Catatan</h2>
+      <div class="report" id="reportText">Memuat…</div>
+    </div>
+  </section>
+
+  <footer>
+    <span>CBT Dump Reader · <b style="color:#fb7185">Leaked by ThatGuy</b> · data lokal hasil panen <span id="footerTs"></span></span>
+    <span class="src" id="srcLine"></span>
+  </footer>
+</div>
+
+<!-- modal -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3 id="mName">—</h3>
+        <p id="mSub">—</p>
+      </div>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="kv" id="mKv"></div>
+      <h2 style="font-size:14px;margin:0 0 10px">Jawaban Terbaru <span class="muted" id="mCount"></span></h2>
+      <div class="table-wrap" style="max-height:420px">
+        <table>
+          <thead><tr><th>Soal</th><th>Tipe</th><th>Jawaban</th><th class="num">Skor</th><th class="num">Maks</th><th>Status</th><th>Waktu</th></tr></thead>
+          <tbody id="mAnswers"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ---------------------------------------------------------------- helpers
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n||0).toLocaleString('id-ID');
+const fmtTime = t => {
+  if (!t) return '—';
+  const d = new Date(t);
+  if (isNaN(d)) return esc(t);
+  return d.toLocaleString('id-ID', {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+};
+const statusBadge = s => {
+  const v = String(s||'').trim();
+  if (v === 'MENGERJAKAN') return '<span class="badge blue">MENGERJAKAN</span>';
+  if (v === 'SELESAI') return '<span class="badge green">SELESAI</span>';
+  if (v === 'BELUM_MULAI') return '<span class="badge gray">BELUM MULAI</span>';
+  return '<span class="badge gray">—</span>';
+};
+const tipeBadge = t => {
+  if (t === 'PG') return '<span class="badge blue">PG</span>';
+  if (t === 'PG_KOMPLEKS') return '<span class="badge violet">PGK</span>';
+  if (t === 'SOAL_BENAR_ATAU_SALAH') return '<span class="badge amber">B/S</span>';
+  return '<span class="badge gray">'+esc(t)+'</span>';
+};
+const toast = (msg, err) => {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (err?' err':'');
+  clearTimeout(t._h);
+  t._h = setTimeout(()=>t.className='toast', 3200);
+};
+async function api(url, opts){ const r = await fetch(url, opts); if(!r.ok) throw new Error((await r.json().catch(()=>({}))).error||r.status); return r.json(); }
+
+// ---------------------------------------------------------------- tabs
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  $('#view-'+b.dataset.view).classList.add('active');
+  if (b.dataset.view === 'jawaban') loadJawaban(1);
+  if (b.dataset.view === 'peserta') loadPeserta(1);
+  if (b.dataset.view === 'sekolah') loadSekolah();
+  if (b.dataset.view === 'kunci') loadKunci();
+  if (b.dataset.view === 'config') loadConfig();
+  if (b.dataset.view === 'repro') loadRepro();
+});
+
+// ---------------------------------------------------------------- summary
+let SUM = null;
+async function loadSummary(){
+  SUM = await api('/api/summary');
+  $('#examLine').textContent = SUM.exam + ' · ' + SUM.statusUjian + ' · target ' + (SUM.mapel?SUM.mapel.length:0) + ' mapel';
+  $('#loadedAt').textContent = 'dimuat ' + new Date(SUM.loadedAt).toLocaleTimeString('id-ID');
+  $('#footerTs').textContent = SUM.exportedAt ? '(' + SUM.exportedAt + ')' : '';
+  $('#srcLine').textContent = SUM.source;
+  $('#tabPeserta').textContent = fmt(SUM.peserta);
+  $('#tabSekolah').textContent = fmt(SUM.sekolah);
+  $('#tabJawaban').textContent = fmt(SUM.jawaban);
+
+  const cards = [
+    ['Total Peserta', fmt(SUM.peserta), SUM.sekolah + ' sekolah'],
+    ['Siswa Menjawab', fmt(SUM.siswaMenjawab), fmt(SUM.jawaban) + ' baris jawaban'],
+    ['Kunci Terisi', SUM.kunciTerisi + ' / ' + SUM.kunciTotal, 'direkonstruksi dari skor'],
+    ['Token Ujian', SUM.token, 'global (Pengaturan)']
+  ];
+  $('#cards').innerHTML = cards.map(([k,v,s])=>`<div class="card"><div class="glow"></div><div class="k">${k}</div><div class="v" style="${k==='Token Ujian'?'font-size:22px':''}">${esc(v)}</div><div class="s">${esc(s)}</div></div>`).join('');
+
+  const st = SUM.status || {};
+  const chip = (label, val, cls) => `<span class="chip ${cls}">${label}<b>${fmt(val)}</b></span>`;
+  $('#statusChips').innerHTML =
+    chip('Mengerjakan', st['MENGERJAKAN'], 'blue') +
+    chip('Selesai', st['SELESAI'], 'green') +
+    chip('Belum mulai', st['BELUM_MULAI'], 'gray') +
+    chip('Kosong', st['(kosong)'], 'amber');
+
+  $('#mapelChips').innerHTML = (SUM.mapel||[]).map(m =>
+    `<span class="chip blue">${esc(m.nama)}<b>${fmt(m.soal)} soal · ${m.durasi}m</b></span>`).join('') || '<span class="muted">tidak ada data mapel</span>';
+
+  const max = Math.max(...(SUM.topSchools||[]).map(s=>s.Jumlah), 1);
+  $('#topSchools').innerHTML = (SUM.topSchools||[]).map(s=>`
+    <tr><td>${esc(s.Nama_Sekolah)}</td><td class="mono muted">${esc(s.NPSN||'—')}</td>
+    <td class="num">${fmt(s.Jumlah)}</td>
+    <td><div class="schoolbar"><i style="width:${Math.round(s.Jumlah/max*100)}%"></i></div></td></tr>`).join('');
+
+  $('#dataChips').innerHTML = [
+    ['Peserta', SUM.peserta], ['Jawaban', SUM.jawaban], ['Pengaturan', '13'], ['Kunci', SUM.kunciTotal]
+  ].map(([k,v])=>`<span class="chip">${k}<b>${esc(v)}</b></span>`).join('');
+
+  $('#metaLine').textContent = 'Sumber: ' + SUM.source;
+}
+
+// ---------------------------------------------------------------- peserta
+let pState = {page:1, q:'', school:'', status:''};
+async function loadPeserta(page){
+  if (page) pState.page = page;
+  const qs = new URLSearchParams({page:pState.page, limit:50, q:pState.q, school:pState.school, status:pState.status});
+  const d = await api('/api/peserta?'+qs);
+  $('#pesertaRows').innerHTML = d.rows.map(r=>`
+    <tr class="click" data-nisn="${esc(r.NISN)}">
+      <td class="mono muted">${esc(r.Nomor)}</td>
+      <td class="mono">${esc(r.NISN)}</td>
+      <td><b>${esc(r.Nama_Peserta)}</b></td>
+      <td class="muted">${esc(r.Jenis_Kelamin||'—')}</td>
+      <td>${esc(r.Kelas||'—')}</td>
+      <td>${esc(r.Nama_Sekolah||'—')}</td>
+      <td>${statusBadge(r.Status_Ujian)}</td>
+      <td class="num ${Number(r.Jumlah_Pelanggaran)>0?'':''}">${Number(r.Jumlah_Pelanggaran)||0}</td>
+    </tr>`).join('') || '<tr><td colspan="8" class="muted" style="padding:20px">Tidak ada data.</td></tr>';
+  $('#pInfo').textContent = `Halaman ${d.page} / ${d.pages} · ${fmt(d.total)} peserta`;
+  $('#pPrev').disabled = d.page <= 1;
+  $('#pNext').disabled = d.page >= d.pages;
+}
+$('#pPrev').onclick = ()=>loadPeserta(pState.page-1);
+$('#pNext').onclick = ()=>loadPeserta(pState.page+1);
+let pT;
+$('#pQ').oninput = e => { clearTimeout(pT); pT = setTimeout(()=>{pState.q=e.target.value; loadPeserta(1);}, 220); };
+$('#pSchool').onchange = e => { pState.school=e.target.value; loadPeserta(1); };
+$('#pStatus').onchange = e => { pState.status=e.target.value; loadPeserta(1); };
+$('#pesertaRows').onclick = e => {
+  const tr = e.target.closest('tr[data-nisn]');
+  if (tr) openStudent(tr.dataset.nisn);
+};
+
+// ---------------------------------------------------------------- sekolah
+let S = [];
+async function loadSekolah(){
+  const d = await api('/api/sekolah' + ($('#sQ').value ? '?q='+encodeURIComponent($('#sQ').value) : ''));
+  S = d.rows;
+  const max = Math.max(...S.map(s=>s.Jumlah),1);
+  $('#sekolahRows').innerHTML = S.map(s=>`
+    <tr>
+      <td><b>${esc(s.Nama_Sekolah)}</b></td>
+      <td class="mono muted">${esc(s.NPSN||'—')}</td>
+      <td class="num">${fmt(s.Jumlah)}</td>
+      <td class="num">${fmt(s.Peserta)}</td>
+      <td><div class="schoolbar"><i style="width:${Math.round(s.Jumlah/max*100)}%"></i></div></td>
+    </tr>`).join('') || '<tr><td colspan="5" class="muted" style="padding:20px">Tidak ada data.</td></tr>';
+}
+let sT;
+$('#sQ').oninput = ()=>{ clearTimeout(sT); sT = setTimeout(loadSekolah, 220); };
+
+// ---------------------------------------------------------------- jawaban
+let jState = {page:1, q:'', soal:'', tipe:''};
+async function loadJawaban(page){
+  if (page) jState.page = page;
+  const qs = new URLSearchParams({page:jState.page, limit:50, q:jState.q, soal:jState.soal, tipe:jState.tipe});
+  const d = await api('/api/jawaban?'+qs);
+  $('#jawabanRows').innerHTML = d.rows.map(r=>`
+    <tr>
+      <td class="mono muted">${esc(r._rowIndex)}</td>
+      <td class="mono">${esc(r.NISN)}</td>
+      <td><b>${esc(r.Nama_Peserta)}</b></td>
+      <td class="muted">${esc(r.Nama_Sekolah)}</td>
+      <td class="mono">${esc(r.ID_Soal)}</td>
+      <td>${tipeBadge(r.Tipe)}</td>
+      <td class="mono">${esc(r.Jawaban_Siswa) || '<span class="muted">kosong</span>'}</td>
+      <td class="num">${Number(r.Skor_Otomatis)}</td>
+      <td>${r.Status_Koreksi === 'FINAL' ? '<span class="badge green">FINAL</span>' : '<span class="badge gray">DRAFT</span>'}</td>
+      <td class="muted mono">${fmtTime(r.Timestamp)}</td>
+    </tr>`).join('') || '<tr><td colspan="10" class="muted" style="padding:20px">Tidak ada data.</td></tr>';
+  $('#jInfo').textContent = `Halaman ${d.page} / ${d.pages} · ${fmt(d.total)} baris`;
+  $('#jPrev').disabled = d.page <= 1;
+  $('#jNext').disabled = d.page >= d.pages;
+  if (!loadJawaban._soalFilled) {
+    const all = await api('/api/jawaban?limit=200&page=1');
+    const ids = [...new Set(all.rows.map(r=>r.ID_Soal))].sort();
+    $('#jSoal').insertAdjacentHTML('beforeend', ids.map(id=>`<option>${esc(id)}</option>`).join(''));
+    loadJawaban._soalFilled = true;
+  }
+}
+$('#jPrev').onclick = ()=>loadJawaban(jState.page-1);
+$('#jNext').onclick = ()=>loadJawaban(jState.page+1);
+let jT;
+$('#jQ').oninput = e => { clearTimeout(jT); jT = setTimeout(()=>{jState.q=e.target.value; loadJawaban(1);}, 220); };
+$('#jSoal').onchange = e => { jState.soal=e.target.value; loadJawaban(1); };
+$('#jTipe').onchange = e => { jState.tipe=e.target.value; loadJawaban(1); };
+
+// ---------------------------------------------------------------- kunci
+async function loadKunci(){
+  const d = await api('/api/kunci');
+  $('#kunciSub').textContent = d.rows.filter(r=>r.Kunci).length + ' dari ' + d.total + ' soal';
+  $('#kunciRows').innerHTML = d.rows.map(r=>`
+    <tr>
+      <td class="mono">${esc(r.ID_Soal)}</td>
+      <td>${tipeBadge(r.Tipe)}</td>
+      <td class="mono">${r.Kunci ? esc(r.Kunci) : '<span class="muted">belum tersedia</span>'}</td>
+      <td class="num">${fmt(r.Full_Score_Rows || r.Model_Fit_Rows || 0)}</td>
+      <td class="mono muted" style="white-space:normal;max-width:420px">${esc(JSON.stringify(r.Candidates || {}))}</td>
+    </tr>`).join('');
+}
+
+// ---------------------------------------------------------------- config
+async function loadConfig(){
+  const d = await api('/api/config');
+  const s = d.settings || {};
+  const cards = [
+    ['Nama Ujian', s.Nama_Ujian],
+    ['Token Ujian', s.Token_Ujian],
+    ['Status', s.Status_Ujian],
+    ['Durasi', (s.Durasi_Menit||'—') + ' menit'],
+    ['Bobot PG', (s.Bobot_PG??'—') + '%'],
+    ['Bobot PGK', (s.Bobot_PG_Kompleks??'—') + '%'],
+    ['Bobot B/S', (s.bobot_Soal_Benar_Atau_Salah??'—') + '%'],
+    ['Maks Pelanggaran', s.Maks_Pelanggaran]
+  ];
+  $('#configCards').innerHTML = cards.map(([k,v])=>`
+    <div class="card"><div class="k">${k}</div><div class="v" style="font-size:19px">${esc(v??'—')}</div></div>`).join('');
+  $('#pengaturanRows').innerHTML = (d.pengaturan||[]).map(r=>`
+    <tr><td class="mono">${esc(r.Parameter)}</td><td>${esc(r.Nilai)}</td></tr>`).join('');
+  const ml = (d.examInfo?.Mapel_List || []);
+  $('#mapelRows').innerHTML = ml.map(m=>`
+    <tr><td><b>${esc(m.Nama_Mapel)}</b></td><td class="mono">${esc(m.Kode_Mapel)}</td>
+    <td class="num">${fmt(m.Jumlah_Soal)}</td><td class="num">${esc(m.Durasi_Menit)}</td></tr>`).join('');
+}
+
+// ---------------------------------------------------------------- student modal
+async function openStudent(nisn){
+  try {
+    const d = await api('/api/siswa/'+encodeURIComponent(nisn));
+    const p = d.peserta;
+    $('#mName').textContent = p.Nama_Peserta || '—';
+    $('#mSub').textContent = 'NISN ' + p.NISN + ' · ' + (p.Nama_Sekolah||'—') + ' · Kelas ' + (p.Kelas||'—');
+    $('#mKv').innerHTML = [
+      ['Jenis Kelamin', p.Jenis_Kelamin || '—'],
+      ['NPSN', p.NPSN || '—'],
+      ['Status Ujian', String(p.Status_Ujian||'—')],
+      ['Mapel Aktif', p.Mapel_Aktif || '—'],
+      ['Sisa Detik', p.Sisa_Detik || '—'],
+      ['Pelanggaran', p.Jumlah_Pelanggaran === '' ? 0 : p.Jumlah_Pelanggaran],
+      ['Waktu Mulai', fmtTime(p.Waktu_Mulai)],
+      ['Waktu Selesai', fmtTime(p.Waktu_Selesai)],
+      ['Soal Dijawab', d.answered],
+      ['Skor Berjalan', d.skor]
+    ].map(([k,v])=>`<div class="cell"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join('');
+    $('#mCount').textContent = d.answered ? '(' + d.answered + ' soal, jawaban terbaru)' : '';
+    $('#mAnswers').innerHTML = d.answers.map(a=>`
+      <tr>
+        <td class="mono">${esc(a.ID_Soal)}</td>
+        <td>${tipeBadge(a.Tipe)}</td>
+        <td class="mono">${esc(a.Jawaban_Siswa)||'—'}</td>
+        <td class="num">${Number(a.Skor_Otomatis)}</td>
+        <td class="num">${Number(a.Skor_Maksimal)}</td>
+        <td>${a.Status_Koreksi==='FINAL'?'<span class="badge green">FINAL</span>':'<span class="badge gray">DRAFT</span>'}</td>
+        <td class="muted mono">${fmtTime(a.Timestamp)}</td>
+      </tr>`).join('') || '<tr><td colspan="7" class="muted" style="padding:16px">Siswa ini belum mengirim jawaban.</td></tr>';
+    $('#modal').classList.add('open');
+    document.body.style.overflow='hidden';
+  } catch(e){ toast(e.message, true); }
+}
+function closeModal(){ $('#modal').classList.remove('open'); document.body.style.overflow=''; }
+$('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+// ---------------------------------------------------------------- refresh
+let refreshTimer = null;
+async function startRefresh(){
+  const btn = $('#btnRefresh');
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Menarik…';
+  $('#refreshPanel').classList.add('show');
+  $('#refreshLog').textContent = 'Memulai…';
+  $('#refreshState').textContent = 'berjalan…';
+  try {
+    await api('/api/refresh', {method:'POST'});
+    pollRefresh();
+  } catch(e){ toast(e.message, true); resetRefreshBtn(); }
+}
+async function pollRefresh(){
+  clearTimeout(refreshTimer);
+  const st = await api('/api/refresh');
+  $('#refreshLog').textContent = (st.log||[]).join('\n') || '…';
+  $('#refreshLog').scrollTop = 1e9;
+  if (st.state === 'running'){ refreshTimer = setTimeout(pollRefresh, 1800); return; }
+  $('#refreshState').textContent = st.state === 'done' ? 'selesai' : 'gagal';
+  resetRefreshBtn();
+  if (st.state === 'done'){
+    toast('Data terbaru dimuat.');
+    await loadSummary();
+    if ($('#view-peserta').classList.contains('active')) loadPeserta(1);
+    if ($('#view-jawaban').classList.contains('active')) loadJawaban(1);
+    if ($('#view-sekolah').classList.contains('active')) loadSekolah();
+  } else {
+    toast('Gagal menarik data: ' + (st.error||'').split('\n')[0], true);
+  }
+}
+function resetRefreshBtn(){
+  const btn = $('#btnRefresh');
+  btn.disabled = false; btn.textContent = 'Tarik Data Terbaru';
+}
+$('#btnRefresh').onclick = startRefresh;
+
+// ---------------------------------------------------------------- repro text
+const REPRO = `LEAKED BY THATGUY
+=================
+CBT TKA / SAS SMP — dump pembaca
+
+Target : https://script.google.com/macros/s/AKfycbxx52BRtTt65OcCmX7af08mp7BLYeR9loCm-C6Yw0aQwMWQtwBcwGEpyHzpG1Cscafc/exec
+
+Celah
+-----
+HtmlService mengekspos semua fungsi server ke browser lewat google.script.run.
+Tidak ada autentikasi pada getter data:
+  getSheetDataAsObjects(namaSheet)  -> dump mentah tab mana pun
+  getSettingsMap()                  -> seluruh konfigurasi + token
+  checkPesertaByNisn(nisn)          -> data siswa lengkap
+  getInitialExamInfo()              -> metadata ujian
+
+Sheet yang berisi saat panen
+-----------------------------
+  Peserta         3.460 baris   roster lengkap (NISN, nama, sekolah, NPSN, status)
+  Jawaban_Siswa  19.274 baris   jawaban live per soal, skor, timestamp (99 siswa)
+  Pengaturan         13 baris    konfigurasi + Token_Ujian
+  Bank_Soal / Rekap_Nilai       ada tapi kosong (null)
+  Soal, Mapel, Sesi, Kunci, dll tidak ada di spreadsheet terikat
+
+Kunci jawaban
+-------------
+33 dari 52 soal direkonstruksi dari baris skor penuh. Soal Benar/Salah tanpa
+baris jawaban belum terbaca. Lihat tab Kunci Jawaban.
+
+Reproduksi
+----------
+1. GET halaman /exec, ambil payload goog.script.init("...") di wrapper.
+2. Buka halaman di browser; iframe sandbox *.googleusercontent.com
+   mengekspos google.script.run.
+3. Panggil getSheetDataAsObjects("Peserta"), ("Pengaturan"),
+   ("Jawaban_Siswa"), getSettingsMap(), getInitialExamInfo().
+4. Simpan hasil. rpc.js + calls*.json di folder repro melakukan ini.
+5. export_all.py menulis CSV + full_dump.json; server ini membacanya.
+
+Catatan
+-------
+loginAndStartExam butuh token per-mapel; token global TKASMP26 ditolak.
+Tidak ada fungsi destruktif yang dipanggil. Semua operasi baca saja.`;
+async function loadRepro(){ $('#reportText').textContent = REPRO; }
+
+// ---------------------------------------------------------------- boot
+(async function boot(){
+  try {
+    await loadSummary();
+    const schools = await api('/api/sekolah');
+    $('#pSchool').insertAdjacentHTML('beforeend', schools.rows.map(s=>`<option>${esc(s.Nama_Sekolah)}</option>`).join(''));
+    await loadPeserta(1);
+  } catch(e){
+    $('#examLine').textContent = 'Gagal memuat data: ' + e.message;
+    toast('Gagal memuat data: ' + e.message, true);
+  }
+})();
+</script>
+</body>
+</html>

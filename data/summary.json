@@ -1,0 +1,19 @@
+{
+ "exported_at": "2026-12-15",
+ "source": "https://script.google.com/macros/s/AKfycbxx52BRtTt65OcCmX7af08mp7BLYeR9loCm-C6Yw0aQwMWQtwBcwGEpyHzpG1Cscafc/exec",
+ "data_sets": {
+  "Pengaturan": 13,
+  "Peserta": 3460,
+  "Jawaban_Siswa": 19274
+ },
+ "peserta_total": 3460,
+ "unique_nisn": 3459,
+ "sekolah_total": 85,
+ "status_counts": {
+  "MENGERJAKAN": 14,
+  "BELUM_MULAI": 92,
+  "SELESAI": 52,
+  "(kosong)": 3302
+ },
+ "violations_logged": 24
+}

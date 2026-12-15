@@ -1,0 +1,7 @@
+[
+  { "label": "sheetData_Peserta", "name": "getSheetDataAsObjects", "args": ["Peserta"] },
+  { "label": "sheet_Jawaban_Siswa", "name": "getSheetDataAsObjects", "args": ["Jawaban_Siswa"] },
+  { "label": "sheetData_Pengaturan", "name": "getSheetDataAsObjects", "args": ["Pengaturan"] },
+  { "label": "settingsMap", "name": "getSettingsMap" },
+  { "label": "initial_exam_info", "name": "getInitialExamInfo" }
+]
