@@ -33,24 +33,33 @@ GitHub Pages: https://barkfart34-netizen.github.io/cbt-dump-reader/
 
 Tombol **Tarik Data Terbaru** hanya aktif di mode server (butuh Node + browser headless).
 
-### Hosting gratis dengan API + refresh
+### Hosting gratis tanpa kartu kredit
 
-Server butuh proses Node yang hidup. Pilihan gratis yang cocok:
+**Opsi A — Leapcell Hobby (REST API + tombol refresh, tanpa CC)**
+1. https://leapcell.io → sign in with GitHub (free plan, tanpa kartu).
+2. **New Service** → pilih repo `cbt-dump-reader` → runtime Node.js.
+3. Build: `npm install --omit=optional` · Start: `node server.js` · port 8080 (default).
+4. Set env `AUTO_REFRESH_MINUTES=30` supaya data ditarik otomatis tiap 30 menit.
+5. Dapat URL `https://<project>.leapcell.app` — semua `/api/*` hidup, tombol refresh jalan.
 
-**Render (rekomendasi, `render.yaml` sudah disediakan)**
-1. Buka https://render.com → **New → Web Service** → hubungkan repo `cbt-dump-reader`.
-2. Render membaca `render.yaml`: build `npm install --omit=optional`, start `node server.js`, plan Free.
-3. Deploy. Dapat URL `https://cbt-dump-reader.onrender.com` dengan REST API lengkap dan tombol refresh.
-4. Free instance tidur setelah 15 menit idle (cold start ±50 detik). Jaga tetap bangun dengan
-   uptime monitor gratis (cron-job.org / UptimeRobot) yang memanggil `GET /api/summary` tiap 10 menit.
-5. Refresh menarik ±7 MB lewat HTTP RPC tanpa browser, jadi aman di RAM 512 MB.
+**Opsi B — GitHub Pages + GitHub Actions (tanpa server, tanpa CC)**
+Workflow `.github/workflows/refresh.yml` menarik data tiap 30 menit lewat HTTP RPC,
+commit `data/`, dan Pages otomatis menyajikan versi baru. Tidak ada proses server,
+jadi REST API dinamis tidak ada — yang tersedia endpoint JSON statis
+(`/data/full_dump.json`, `/data/summary.json`, dst.) dan dashboard tetap penuh.
+Aktifkan di repo → **Settings → Actions → General → Workflow permissions → Read and write**.
+Jalankan manual sekali dari tab **Actions → refresh-data → Run workflow**.
 
-**Alternatif**
-- **Koyeb** — free web service, deploy repo yang sama (`node server.js`), tanpa tidur.
-- **Fly.io** — free allowance, butuh `fly launch` + kartu verifikasi.
-- **Cloudflare Worker / Vercel** — bisa membungkus endpoint `GET /api/summary` dan proxy baca
-  `data/*.json`, tetapi refresh harus manual (jalankan `npm run refresh` lalu commit) karena
-  tidak ada proses panjang.
+**Opsi C — Zeabur Free Plan (tanpa CC, tidur saat idle)**
+Deploy repo yang sama sebagai Node service; free plan tidak butuh kartu, service
+auto-sleep saat idle dan bangun saat request berikutnya.
+
+**Opsi D — Render** (blueprint `render.yaml` tetap disertakan) — sekarang meminta kartu
+untuk verifikasi di banyak akun; pakai kalau sudah ada kartu.
+
+Catatan: instance free yang tidur bisa dibangunkan dengan uptime monitor gratis
+(cron-job.org / UptimeRobot) yang memanggil `GET /api/summary` tiap 10 menit.
+Refresh menarik ±8 MB lewat HTTP RPC tanpa browser, aman di RAM 512 MB.
 
 Pipeline refresh sekarang murni Node (tanpa Python, tanpa Chromium):
 `tools/http_rpc.js` memanggil `POST <deployment>/callback` dengan protokol `google.script.run`,

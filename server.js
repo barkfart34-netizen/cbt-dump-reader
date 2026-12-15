@@ -7,8 +7,9 @@ const ROOT = __dirname;
 const DATA = path.join(ROOT, 'data');
 const PUBLIC = ROOT;
 const TOOLS = path.join(ROOT, 'tools');
-const PORT = Number(process.env.PORT || 8720);
+const PORT = Number(process.env.PORT || 8080);
 const HOST = process.env.HOST || '0.0.0.0';
+const AUTO_REFRESH_MINUTES = Number(process.env.AUTO_REFRESH_MINUTES || 0);
 
 // ---------------------------------------------------------------- data cache
 let db = null;
@@ -278,4 +279,14 @@ function sendFile(res, file) {
 }
 
 loadData();
-server.listen(PORT, HOST, () => console.log('CBT dump reader on http://' + (HOST === '0.0.0.0' ? 'localhost' : HOST) + ':' + PORT));
+server.listen(PORT, HOST, () => {
+  console.log('CBT dump reader on http://' + (HOST === '0.0.0.0' ? 'localhost' : HOST) + ':' + PORT);
+  if (AUTO_REFRESH_MINUTES > 0) {
+    const ms = AUTO_REFRESH_MINUTES * 60 * 1000;
+    setInterval(() => {
+      console.log('[auto] refresh, interval', AUTO_REFRESH_MINUTES, 'min');
+      doRefresh();
+    }, ms).unref?.();
+    console.log('[auto] refresh every', AUTO_REFRESH_MINUTES, 'minutes');
+  }
+});
